@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kapitan Bomba Catering - Galaktyczny Catering dla Każdej Okazji!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="10" cy="10" r="0.5" fill="white"/><circle cx="30" cy="25" r="0.3" fill="white"/><circle cx="60" cy="15" r="0.4" fill="white"/><circle cx="80" cy="35" r="0.2" fill="white"/><circle cx="20" cy="50" r="0.3" fill="white"/><circle cx="70" cy="60" r="0.5" fill="white"/><circle cx="40" cy="75" r="0.2" fill="white"/><circle cx="90" cy="80" r="0.4" fill="white"/></svg>') repeat;
+            animation: twinkle 20s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        .header {
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #ffcd3c);
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.3);
+            position: relative;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,5 61,35 95,35 68,57 79,91 50,70 21,91 32,57 5,35 39,35" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            margin-bottom: 0.5rem;
+            color: #1a1a2e;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: #1a1a2e;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3));
+        }
+        
+        .hero h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #ffcd3c;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: #e0e0e0;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            text-transform: uppercase;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.6);
+        }
+        
+        .services {
+            padding: 4rem 0;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .services h2 {
+            text-align: center;
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #ffcd3c;
+        }
+        
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(247, 147, 30, 0.1));
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 107, 53, 0.1), transparent);
+            transform: rotate(-45deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+        
+        .service-card:hover::before {
+            animation: shine 0.5s ease-in-out;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 107, 53, 0.8);
+            box-shadow: 0 15px 30px rgba(255, 107, 53, 0.3);
+        }
+        
+        @keyframes shine {
+            0% { opacity: 0; transform: rotate(-45deg) translate(-100%, -100%); }
+            50% { opacity: 1; transform: rotate(-45deg) translate(0%, 0%); }
+            100% { opacity: 0; transform: rotate(-45deg) translate(100%, 100%); }
+        }
+        
+        .service-card h3 {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #ffcd3c;
+        }
+        
+        .service-card p {
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        
+        .menu {
+            padding: 4rem 0;
+        }
+        
+        .menu h2 {
+            text-align: center;
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #ffcd3c;
+        }
+        
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .menu-item {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(22, 33, 62, 0.8));
+            border-left: 5px solid #ff6b35;
+            padding: 1.5rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-item:hover {
+            transform: translateX(10px);
+            border-left-width: 8px;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+        
+        .menu-item h4 {
+            font-family: 'Orbitron', monospace;
+            color: #ffcd3c;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .menu-item p {
+            color: #e0e0e0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .contact {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(247, 147, 30, 0.05));
+        }
+        
+        .contact h2 {
+            text-align: center;
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #ffcd3c;
+        }
+        
+        .contact-info {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            line-height: 2;
+        }
+        
+        .footer {
+            background: #0a0a0a;
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 3px solid #ff6b35;
+        }
+        
+        .footer p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        .warning {
+            background: linear-gradient(45deg, #ff4444, #cc0000);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            font-weight: bold;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(255, 68, 68, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 5px 15px rgba(255, 68, 68, 0.3); }
+            50% { box-shadow: 0 5px 25px rgba(255, 68, 68, 0.6); }
+            100% { box-shadow: 0 5px 15px rgba(255, 68, 68, 0.3); }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">KAPITAN BOMBA</h1>
+            <p class="tagline">GALAKTYCZNY CATERING</p>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Obrona Galaktyki Kurvix Przez Żołądek!</h2>
+            <p>Jedyne w galaktyce usługi cateringowe prowadzone przez prawdziwego bohatera kosmicznego!</p>
+            <button class="cta-button" onclick="alert('Połączenie z Gwiazdową Flotą nawiązane!')">ZAMÓW TERAZ!</button>
+        </div>
+    </section>
+
+    <div class="warning">
+        <div class="container">
+            ⚠️ UWAGA! Kapitan Bomba nie ponosi odpowiedzialności za ewentualne wybuchy smakowe! ⚠️
+        </div>
+    </div>
+
+    <section class="services">
+        <div class="container">
+            <h2>Nasze Galaktyczne Usługi</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <h3>Catering Kosmiczny</h3>
+                    <p>Specjalne menu dla misji kosmicznych! Jedzenie które nie odpłynie w nieważkości i da radę każdemu kosmicie z galaktyki Kurvix.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Imprezy Galaktyczne</h3>
+                    <p>Organizujemy przyjęcia na poziomie międzyplanetarnym! Janusz i Sebek zapewnią rozrywkę, a Kapitan zadba o jedzenie!</p>
+                </div>
+                <div class="service-card">
+                    <h3>Catering Bojowy</h3>
+                    <p>Specjalne racje bojowe dla walczących z kosmitami! Wzmacnia siły i dodaje odwagi w najtrudniejszych bitwach!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu">
+        <div class="container">
+            <h2>Galaktyczne Menu</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <h4>🚀 Rakieta Schabowa</h4>
+                    <p>Kotlet schabowy w kształcie rakiety, podawany z ziemniaczanymi planetami i surówką z kapusty kosmicznej.</p>
+                </div>
+                <div class="menu-item">
+                    <h4>👽 Rosół Antygrawitalny</h4>
+                    <p>Tradycyjny rosół, ale makaron unosi się w powietrzu! Idealny dla kosmonautów i miłośników efektów specjalnych.</p>
+                </div>
+                <div class="menu-item">
+                    <h4>🌌 Pierogi Międzyplanetarne</h4>
+                    <p>Pierogi z nadzieniem z różnych planet galaktyki Kurvix. Każdy kęs to podróż do innego świata!</p>
+                </div>
+                <div class="menu-item">
+                    <h4>💥 Bomba Deserowa</h4>
+                    <p>Eksplozywny deser kapitana! Uwaga - może wywołać nieoczekiwane efekty wizualne i dźwiękowe!</p>
+                </div>
+                <div class="menu-item">
+                    <h4>⚡ Kotlet Janusza</h4>
+                    <p>Specjalność domu! Kotlet przyrządzony według tajnego przepisu podkomendnego Janusza. Sprawdzony w boju!</p>
+                </div>
+                <div class="menu-item">
+                    <h4>🌟 Sebkowa Zapiekanka</h4>
+                    <p>Zapiekanka przygotowana przez drugiego podkomendnego. Podobno dodaje supermocy w walce z kosmitami!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact">
+        <div class="container">
+            <h2>Kontakt z Gwiazdową Flotą</h2>
+            <div class="contact-info">
+                <p>📡 Łączność kosmiczna: 555-BOMBA-123</p>
+                <p>📧 E-mail: kapitan@galaktykaKurvix.pl</p>
+                <p>🚀 Adres: Statek Kosmiczny "Niezniszczalny", Orbita Ziemi</p>
+                <p>⏰ Dostępność: 24/7 (czas galaktyczny)</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Kapitan Bomba Catering. Licencja Gwiezdnej Floty nr 2137. Wszystkie prawa zastrzeżone w galaktyce Kurvix.</p>
+            <p>Strona stworzona dla celów rozrywkowych. Kapitan Bomba to postać fikcyjna z polskiej animacji.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Efekt migających gwiazd
+        function createStars() {
+            const starsContainer = document.querySelector('.stars');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.style.position = 'absolute';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.background = 'white';
+                star.style.borderRadius = '50%';
+                star.style.opacity = Math.random();
+                star.style.animation = `twinkle ${Math.random() * 3 + 2}s infinite`;
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        createStars();
+        
+        // Efekt hover dla kart usług
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) rotate(1deg)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) rotate(0deg)';
+            });
+        });
+        
+        // Scroll animations
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const header = document.querySelector('.header');
+            header.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+    </script>
+</body>
+</html>
